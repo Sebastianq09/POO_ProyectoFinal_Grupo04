@@ -1,0 +1,78 @@
+classDiagram
+    direction TB
+
+    class Gestionable~T~ {
+        <<interface>>
+        +registrar(T) String
+        +modificar(String, T) String
+        +eliminar(String) String
+        +buscar(String) T
+        +listar() T[]
+    }
+    class Sistema {
+        <<singleton>>
+        -instancia : Sistema$
+        +getInstancia()$ Sistema
+        +iniciarSesion(String, String) Empleado
+    }
+    class GestorEmpleados {
+        -empleados : Empleado[]
+        -cantidad : int
+    }
+    class GestorClientes {
+        -clientes : Cliente[]
+        -cantidad : int
+    }
+    class GestorModelos {
+        -modelos : ModeloPrenda[]
+        -cantidad : int
+    }
+    class GestorInventario {
+        -telas : Tela[]
+        -insumos : Insumo[]
+    }
+    class GestorServicios {
+        -servicios : ServicioAcabado[]
+        -paquetes : PaquetePromocional[]
+    }
+    class GestorPedidos {
+        -pedidos : Pedido[]
+        -capacidadDiaria : int
+        +validarPedido(Pedido) String
+        +registrar(Pedido) String
+        +confirmar(Pedido, double, Empleado) String
+        +iniciarCorte(Pedido, JefeProduccion) String
+        +registrarControlCalidad(Pedido, int[], JefeProduccion) String
+        +despachar(Pedido, Comprobante, Empleado) String
+        +cancelar(Pedido, Empleado, String) String
+    }
+    class GestorComprobantes {
+        -comprobantes : Comprobante[]
+    }
+    class GestorReportes {
+        +reporteProduccion(LocalDate, LocalDate) TablaReporte
+        +reporteConsumoTela(LocalDate, LocalDate) TablaReporte
+        +reporteVentasPorEjecutivo(LocalDate, LocalDate) TablaReporte
+        +reporteIngresosMargen(LocalDate, LocalDate) TablaReporte
+    }
+
+    Gestionable <|.. GestorEmpleados
+    Gestionable <|.. GestorClientes
+    Gestionable <|.. GestorModelos
+    Sistema *--> GestorEmpleados
+    Sistema *--> GestorClientes
+    Sistema *--> GestorModelos
+    Sistema *--> GestorInventario
+    Sistema *--> GestorServicios
+    Sistema *--> GestorPedidos
+    Sistema *--> GestorComprobantes
+    Sistema *--> GestorReportes
+    GestorEmpleados o--> "0..*" Empleado
+    GestorClientes o--> "0..*" Cliente
+    GestorModelos o--> "0..*" ModeloPrenda
+    GestorInventario o--> "0..*" Tela
+    GestorInventario o--> "0..*" Insumo
+    GestorServicios o--> "0..*" ServicioAcabado
+    GestorServicios o--> "0..*" PaquetePromocional
+    GestorPedidos o--> "0..*" Pedido
+    GestorComprobantes o--> "0..*" Comprobante

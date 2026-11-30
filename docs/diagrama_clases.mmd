@@ -1,0 +1,344 @@
+classDiagram
+    direction TB
+
+    %% ===================== INTERFACES =====================
+    class Validable {
+        <<interface>>
+        +validar() String
+    }
+    class Calculable {
+        <<interface>>
+        +TASA_IGV : double = 0.18
+        +calcularSubtotal() double
+        +calcularIGV() double
+        +calcularTotal() double
+    }
+    class Costeable {
+        <<interface>>
+        +calcularCostoProduccion(Talla) double
+    }
+    class Descontable {
+        <<interface>>
+        +calcularDescuento(Pedido) double
+        +descripcionDescuento() String
+    }
+    class Autenticable {
+        <<interface>>
+        +autenticar(String, String) boolean
+    }
+
+    %% ===================== PERSONAS =====================
+    class Persona {
+        <<abstract>>
+        #documento : String
+        #nombre : String
+        +getNombreCompleto()* String
+        +validar() String
+    }
+    class Empleado {
+        <<abstract>>
+        #apellidos : String
+        #usuario : String
+        #contrasena : String
+        +getRol()* String
+        +getOpciones()* String[]
+        +tieneAcceso(String) boolean
+        +autenticar(String, String) boolean
+    }
+    class Administrador {
+        +getRol() String
+        +getOpciones() String[]
+    }
+    class EjecutivoVentas {
+        +getRol() String
+        +getOpciones() String[]
+    }
+    class JefeProduccion {
+        +getRol() String
+        +getOpciones() String[]
+    }
+    class Cliente {
+        <<abstract>>
+        #telefono : String
+        #correo : String
+        #direccion : String
+        +getTipo()* String
+        +calcularDescuento(Pedido)* double
+    }
+    class ClienteMinorista {
+        +calcularDescuento(Pedido) double
+    }
+    class ClienteMayorista {
+        +PRENDAS_MINIMAS : int = 200
+        +calcularDescuento(Pedido) double
+    }
+    class ClienteInstitucional {
+        +calcularDescuento(Pedido) double
+    }
+
+    Validable <|.. Persona
+    Autenticable <|.. Empleado
+    Descontable <|.. Cliente
+    Persona <|-- Empleado
+    Persona <|-- Cliente
+    Empleado <|-- Administrador
+    Empleado <|-- EjecutivoVentas
+    Empleado <|-- JefeProduccion
+    Cliente <|-- ClienteMinorista
+    Cliente <|-- ClienteMayorista
+    Cliente <|-- ClienteInstitucional
+
+    %% ===================== PRENDAS Y MATERIA PRIMA =====================
+    class ModeloPrenda {
+        <<abstract>>
+        #codigo : String
+        #nombre : String
+        #consumoPorTalla : double[]
+        #minutosConfeccion : int
+        #precioVenta : double
+        #costoCostura : double
+        #activo : boolean
+        #insumos : Insumo[]
+        #cantidadesInsumo : int[]
+        +getTipo()* String
+        +calcularCostoProduccion(Talla)* double
+        #costoTela(Talla) double
+        +agregarInsumo(Insumo, int) boolean
+    }
+    class Polo {
+        +calcularCostoProduccion(Talla) double
+    }
+    class Jean {
+        -costoLavado : double
+        +calcularCostoProduccion(Talla) double
+    }
+    class Casaca {
+        -costoForro : double
+        -costoAvios : double
+        +calcularCostoProduccion(Talla) double
+    }
+    class Talla {
+        <<enumeration>>
+        S
+        M
+        L
+        XL
+    }
+    class Tela {
+        -codigo : String
+        -tipo : String
+        -color : String
+        -metrosStock : double
+        -costoMetro : double
+        -stockMinimo : double
+        +descontar(double)
+        +bajoStockMinimo() boolean
+    }
+    class Insumo {
+        -codigo : String
+        -nombre : String
+        -unidad : String
+        -stock : int
+        -stockMinimo : int
+        +descontar(int)
+    }
+    class ServicioAcabado {
+        -codigo : String
+        -nombre : String
+        -precioPorPrenda : double
+        -costoPorPrenda : double
+        -requiereEtapaAcabado : boolean
+        -esLogo : boolean
+    }
+    class PaquetePromocional {
+        -codigo : String
+        -nombre : String
+        -precioPromocional : double
+        -prendas : ModeloPrenda[]
+        -cantidades : int[]
+        -servicios : ServicioAcabado[]
+        +getPrecioRegular() double
+        +calcularCostoProduccion(Talla) double
+    }
+
+    Costeable <|.. ModeloPrenda
+    Validable <|.. ModeloPrenda
+    ModeloPrenda <|-- Polo
+    ModeloPrenda <|-- Jean
+    ModeloPrenda <|-- Casaca
+    ModeloPrenda --> "1" Tela : telaPrincipal
+    ModeloPrenda o--> "0..3" Insumo
+    Costeable <|.. PaquetePromocional
+    PaquetePromocional o--> "1..*" ModeloPrenda
+    PaquetePromocional o--> "0..*" ServicioAcabado
+    Validable <|.. Tela
+    Validable <|.. Insumo
+    Validable <|.. ServicioAcabado
+
+    %% ===================== PEDIDOS =====================
+    class Pedido {
+        -numero : int
+        -fechaRegistro : LocalDate
+        -fechaEntrega : LocalDate
+        -estado : EstadoPedido
+        -detalles : DetallePedido[]
+        -servicios : DetalleServicio[]
+        -paquetes : DetallePaquete[]
+        -historial : CambioEstado[]
+        -adelanto : double
+        -metrosConsumidos : double
+        -defectuososPendientes : int[]
+        +getTotalPrendas() int
+        +calcularDescuento() double
+        +calcularTotal() double
+        +cambiarEstado(EstadoPedido, String, String)
+        +registrarDefectuosos(int[])
+    }
+    class DetallePedido {
+        -color : String
+        -talla : Talla
+        -cantidad : int
+        -precioUnitario : double
+        +getSubtotal() double
+    }
+    class DetalleServicio {
+        -precioPorPrenda : double
+        +getSubtotal(int) double
+    }
+    class DetallePaquete {
+        -talla : Talla
+        -color : String
+        -cantidad : int
+        +getTotalPrendas() int
+    }
+    class EstadoPedido {
+        <<enumeration>>
+        REGISTRADO
+        CONFIRMADO
+        EN_CORTE
+        EN_CONFECCION
+        EN_ACABADO
+        CONTROL_CALIDAD
+        LISTO_DESPACHO
+        ENTREGADO
+        CANCELADO
+    }
+    class CambioEstado {
+        -fechaHora : LocalDateTime
+        -estadoAnterior : EstadoPedido
+        -estadoNuevo : EstadoPedido
+        -responsable : String
+        -observacion : String
+    }
+    class Comprobante {
+        <<abstract>>
+        #numero : int
+        #fecha : LocalDate
+        +getTipo()* String
+        +getSerie()* String
+        +generarTexto() String
+        +getSaldoAPagar() double
+    }
+    class Boleta {
+        +getSerie() String
+        +validar() String
+    }
+    class Factura {
+        +getSerie() String
+        +validar() String
+    }
+
+    Calculable <|.. Pedido
+    Pedido --> "1" Cliente
+    Pedido --> "1" EjecutivoVentas
+    Pedido --> "0..1" JefeProduccion
+    Pedido *--> "0..*" DetallePedido
+    Pedido *--> "0..*" DetalleServicio
+    Pedido *--> "0..*" DetallePaquete
+    Pedido *--> "1..*" CambioEstado
+    Pedido --> EstadoPedido
+    Pedido --> "0..1" Comprobante
+    DetallePedido --> ModeloPrenda
+    DetalleServicio --> ServicioAcabado
+    DetallePaquete --> PaquetePromocional
+    Calculable <|.. Comprobante
+    Validable <|.. Comprobante
+    Comprobante <|-- Boleta
+    Comprobante <|-- Factura
+
+    %% ===================== GESTORES =====================
+    class Gestionable~T~ {
+        <<interface>>
+        +registrar(T) String
+        +modificar(String, T) String
+        +eliminar(String) String
+        +buscar(String) T
+        +listar() T[]
+    }
+    class Sistema {
+        <<singleton>>
+        -instancia : Sistema$
+        +getInstancia()$ Sistema
+        +iniciarSesion(String, String) Empleado
+    }
+    class GestorEmpleados {
+        -empleados : Empleado[]
+        -cantidad : int
+    }
+    class GestorClientes {
+        -clientes : Cliente[]
+        -cantidad : int
+    }
+    class GestorModelos {
+        -modelos : ModeloPrenda[]
+        -cantidad : int
+    }
+    class GestorInventario {
+        -telas : Tela[]
+        -insumos : Insumo[]
+    }
+    class GestorServicios {
+        -servicios : ServicioAcabado[]
+        -paquetes : PaquetePromocional[]
+    }
+    class GestorPedidos {
+        -pedidos : Pedido[]
+        -capacidadDiaria : int
+        +validarPedido(Pedido) String
+        +registrar(Pedido) String
+        +confirmar(Pedido, double, Empleado) String
+        +iniciarCorte(Pedido, JefeProduccion) String
+        +registrarControlCalidad(Pedido, int[], JefeProduccion) String
+        +despachar(Pedido, Comprobante, Empleado) String
+        +cancelar(Pedido, Empleado, String) String
+    }
+    class GestorComprobantes {
+        -comprobantes : Comprobante[]
+    }
+    class GestorReportes {
+        +reporteProduccion(LocalDate, LocalDate) TablaReporte
+        +reporteConsumoTela(LocalDate, LocalDate) TablaReporte
+        +reporteVentasPorEjecutivo(LocalDate, LocalDate) TablaReporte
+        +reporteIngresosMargen(LocalDate, LocalDate) TablaReporte
+    }
+
+    Gestionable <|.. GestorEmpleados
+    Gestionable <|.. GestorClientes
+    Gestionable <|.. GestorModelos
+    Sistema *--> GestorEmpleados
+    Sistema *--> GestorClientes
+    Sistema *--> GestorModelos
+    Sistema *--> GestorInventario
+    Sistema *--> GestorServicios
+    Sistema *--> GestorPedidos
+    Sistema *--> GestorComprobantes
+    Sistema *--> GestorReportes
+    GestorEmpleados o--> "0..*" Empleado
+    GestorClientes o--> "0..*" Cliente
+    GestorModelos o--> "0..*" ModeloPrenda
+    GestorInventario o--> "0..*" Tela
+    GestorInventario o--> "0..*" Insumo
+    GestorServicios o--> "0..*" ServicioAcabado
+    GestorServicios o--> "0..*" PaquetePromocional
+    GestorPedidos o--> "0..*" Pedido
+    GestorComprobantes o--> "0..*" Comprobante

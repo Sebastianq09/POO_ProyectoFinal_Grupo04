@@ -1,0 +1,75 @@
+classDiagram
+    direction TB
+    class Validable {
+        <<interface>>
+        +validar() String
+    }
+    class Descontable {
+        <<interface>>
+        +calcularDescuento(Pedido) double
+        +descripcionDescuento() String
+    }
+    class Autenticable {
+        <<interface>>
+        +autenticar(String, String) boolean
+    }
+
+    class Persona {
+        <<abstract>>
+        #documento : String
+        #nombre : String
+        +getNombreCompleto()* String
+        +validar() String
+    }
+    class Empleado {
+        <<abstract>>
+        #apellidos : String
+        #usuario : String
+        #contrasena : String
+        +getRol()* String
+        +getOpciones()* String[]
+        +tieneAcceso(String) boolean
+        +autenticar(String, String) boolean
+    }
+    class Administrador {
+        +getRol() String
+        +getOpciones() String[]
+    }
+    class EjecutivoVentas {
+        +getRol() String
+        +getOpciones() String[]
+    }
+    class JefeProduccion {
+        +getRol() String
+        +getOpciones() String[]
+    }
+    class Cliente {
+        <<abstract>>
+        #telefono : String
+        #correo : String
+        #direccion : String
+        +getTipo()* String
+        +calcularDescuento(Pedido)* double
+    }
+    class ClienteMinorista {
+        +calcularDescuento(Pedido) double
+    }
+    class ClienteMayorista {
+        +PRENDAS_MINIMAS : int = 200
+        +calcularDescuento(Pedido) double
+    }
+    class ClienteInstitucional {
+        +calcularDescuento(Pedido) double
+    }
+
+    Validable <|.. Persona
+    Autenticable <|.. Empleado
+    Descontable <|.. Cliente
+    Persona <|-- Empleado
+    Persona <|-- Cliente
+    Empleado <|-- Administrador
+    Empleado <|-- EjecutivoVentas
+    Empleado <|-- JefeProduccion
+    Cliente <|-- ClienteMinorista
+    Cliente <|-- ClienteMayorista
+    Cliente <|-- ClienteInstitucional

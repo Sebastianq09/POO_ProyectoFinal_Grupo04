@@ -1,0 +1,95 @@
+classDiagram
+    direction TB
+    class Validable {
+        <<interface>>
+        +validar() String
+    }
+    class Costeable {
+        <<interface>>
+        +calcularCostoProduccion(Talla) double
+    }
+    class ModeloPrenda {
+        <<abstract>>
+        #codigo : String
+        #nombre : String
+        #consumoPorTalla : double[]
+        #minutosConfeccion : int
+        #precioVenta : double
+        #costoCostura : double
+        #activo : boolean
+        #insumos : Insumo[]
+        #cantidadesInsumo : int[]
+        +getTipo()* String
+        +calcularCostoProduccion(Talla)* double
+        #costoTela(Talla) double
+        +agregarInsumo(Insumo, int) boolean
+    }
+    class Polo {
+        +calcularCostoProduccion(Talla) double
+    }
+    class Jean {
+        -costoLavado : double
+        +calcularCostoProduccion(Talla) double
+    }
+    class Casaca {
+        -costoForro : double
+        -costoAvios : double
+        +calcularCostoProduccion(Talla) double
+    }
+    class Talla {
+        <<enumeration>>
+        S
+        M
+        L
+        XL
+    }
+    class Tela {
+        -codigo : String
+        -tipo : String
+        -color : String
+        -metrosStock : double
+        -costoMetro : double
+        -stockMinimo : double
+        +descontar(double)
+        +bajoStockMinimo() boolean
+    }
+    class Insumo {
+        -codigo : String
+        -nombre : String
+        -unidad : String
+        -stock : int
+        -stockMinimo : int
+        +descontar(int)
+    }
+    class ServicioAcabado {
+        -codigo : String
+        -nombre : String
+        -precioPorPrenda : double
+        -costoPorPrenda : double
+        -requiereEtapaAcabado : boolean
+        -esLogo : boolean
+    }
+    class PaquetePromocional {
+        -codigo : String
+        -nombre : String
+        -precioPromocional : double
+        -prendas : ModeloPrenda[]
+        -cantidades : int[]
+        -servicios : ServicioAcabado[]
+        +getPrecioRegular() double
+        +calcularCostoProduccion(Talla) double
+    }
+
+    Costeable <|.. ModeloPrenda
+    Validable <|.. ModeloPrenda
+    ModeloPrenda <|-- Polo
+    ModeloPrenda <|-- Jean
+    ModeloPrenda <|-- Casaca
+    ModeloPrenda --> "1" Tela : telaPrincipal
+    ModeloPrenda o--> "0..3" Insumo
+    Costeable <|.. PaquetePromocional
+    PaquetePromocional o--> "1..*" ModeloPrenda
+    PaquetePromocional o--> "0..*" ServicioAcabado
+    Validable <|.. Tela
+    Validable <|.. Insumo
+    Validable <|.. ServicioAcabado

@@ -1,0 +1,102 @@
+classDiagram
+    direction TB
+    class Validable {
+        <<interface>>
+        +validar() String
+    }
+    class Calculable {
+        <<interface>>
+        +TASA_IGV : double = 0.18
+        +calcularSubtotal() double
+        +calcularIGV() double
+        +calcularTotal() double
+    }
+    class Pedido {
+        -numero : int
+        -fechaRegistro : LocalDate
+        -fechaEntrega : LocalDate
+        -estado : EstadoPedido
+        -detalles : DetallePedido[]
+        -servicios : DetalleServicio[]
+        -paquetes : DetallePaquete[]
+        -historial : CambioEstado[]
+        -adelanto : double
+        -metrosConsumidos : double
+        -defectuososPendientes : int[]
+        +getTotalPrendas() int
+        +calcularDescuento() double
+        +calcularTotal() double
+        +cambiarEstado(EstadoPedido, String, String)
+        +registrarDefectuosos(int[])
+    }
+    class DetallePedido {
+        -color : String
+        -talla : Talla
+        -cantidad : int
+        -precioUnitario : double
+        +getSubtotal() double
+    }
+    class DetalleServicio {
+        -precioPorPrenda : double
+        +getSubtotal(int) double
+    }
+    class DetallePaquete {
+        -talla : Talla
+        -color : String
+        -cantidad : int
+        +getTotalPrendas() int
+    }
+    class EstadoPedido {
+        <<enumeration>>
+        REGISTRADO
+        CONFIRMADO
+        EN_CORTE
+        EN_CONFECCION
+        EN_ACABADO
+        CONTROL_CALIDAD
+        LISTO_DESPACHO
+        ENTREGADO
+        CANCELADO
+    }
+    class CambioEstado {
+        -fechaHora : LocalDateTime
+        -estadoAnterior : EstadoPedido
+        -estadoNuevo : EstadoPedido
+        -responsable : String
+        -observacion : String
+    }
+    class Comprobante {
+        <<abstract>>
+        #numero : int
+        #fecha : LocalDate
+        +getTipo()* String
+        +getSerie()* String
+        +generarTexto() String
+        +getSaldoAPagar() double
+    }
+    class Boleta {
+        +getSerie() String
+        +validar() String
+    }
+    class Factura {
+        +getSerie() String
+        +validar() String
+    }
+
+    Calculable <|.. Pedido
+    Pedido --> "1" Cliente
+    Pedido --> "1" EjecutivoVentas
+    Pedido --> "0..1" JefeProduccion
+    Pedido *--> "0..*" DetallePedido
+    Pedido *--> "0..*" DetalleServicio
+    Pedido *--> "0..*" DetallePaquete
+    Pedido *--> "1..*" CambioEstado
+    Pedido --> EstadoPedido
+    Pedido --> "0..1" Comprobante
+    DetallePedido --> ModeloPrenda
+    DetalleServicio --> ServicioAcabado
+    DetallePaquete --> PaquetePromocional
+    Calculable <|.. Comprobante
+    Validable <|.. Comprobante
+    Comprobante <|-- Boleta
+    Comprobante <|-- Factura
