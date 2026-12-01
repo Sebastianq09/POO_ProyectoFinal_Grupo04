@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SistemaTextil" default="default" basedir=".">
+    <description>Compila y ejecuta el proyecto SistemaTextil.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>
