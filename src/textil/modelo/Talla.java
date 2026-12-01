@@ -1,8 +1,7 @@
 package textil.modelo;
 
 /**
- * Tallas disponibles. El ordinal se usa como índice en los arreglos de consumo.
- *
+ * Tallas disponibles.
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public enum Talla {

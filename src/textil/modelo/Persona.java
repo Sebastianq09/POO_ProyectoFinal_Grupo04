@@ -5,11 +5,9 @@ import textil.util.Validador;
 
 /**
  * Clase base abstracta para empleados y clientes.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public abstract class Persona implements Validable {
-
     protected String documento;
     protected String nombre;
 
@@ -18,7 +16,6 @@ public abstract class Persona implements Validable {
         this.nombre = nombre == null ? "" : nombre.trim();
     }
 
-    /** Cada subclase define su nombre para mostrar. */
     public abstract String getNombreCompleto();
 
     @Override

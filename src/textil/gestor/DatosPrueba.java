@@ -4,13 +4,10 @@ import java.time.LocalDate;
 import textil.modelo.*;
 
 /**
- * Carga datos de prueba en memoria al iniciar la aplicación, para poder
- * demostrar todas las funcionalidades sin tener que ingresar todo a mano.
- *
+ * Carga datos de prueba en memoria al iniciar la aplicación, para poder demostrar todas las funcionalidades sin tener que ingresar todo a mano.
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public final class DatosPrueba {
-
     private DatosPrueba() {
     }
 
@@ -18,7 +15,6 @@ public final class DatosPrueba {
         Sistema s = Sistema.getInstancia();
         LocalDate hoy = LocalDate.now();
 
-        // ------------------------------------------------ Empleados (RF01)
         GestorEmpleados ge = s.getEmpleados();
         Administrador admin = new Administrador("70123456", "Carlos", "Mendoza Ríos", "admin", "admin123");
         EjecutivoVentas ana = new EjecutivoVentas("70234567", "Ana", "Torres Salazar", "ventas", "ventas123");
@@ -31,7 +27,6 @@ public final class DatosPrueba {
         ge.registrar(jorge);
         ge.registrar(maria);
 
-        // ------------------------------------------------ Telas e insumos (RF04)
         GestorInventario gi = s.getInventario();
         Tela pimaNegro = new Tela("T001", "Jersey Algodón Pima", "negro", 900, 14.50, 150);
         Tela pimaBlanco = new Tela("T002", "Jersey Algodón Pima", "blanco", 700, 14.50, 150);
@@ -65,7 +60,6 @@ public final class DatosPrueba {
         gi.registrarInsumo(broche);
         gi.registrarInsumo(hilo);
 
-        // ------------------------------------------------ Modelos (RF02)
         GestorModelos gm = s.getModelos();
         Polo poloPima = new Polo("POL-001", "Polo Clásico Pima", pimaNegro,
                 new double[]{0.45, 0.50, 0.56, 0.62}, 12, 29.90, 3.50, true);
@@ -98,7 +92,6 @@ public final class DatosPrueba {
         gm.registrar(casacaCorp);
         gm.registrar(rompevientos);
 
-        // ------------------------------------------------ Servicios y paquetes (RF04)
         GestorServicios gs = s.getServicios();
         ServicioAcabado estampado = new ServicioAcabado("SER-01", "Estampado serigráfico", 3.50, 1.60, true, true);
         ServicioAcabado bordado = new ServicioAcabado("SER-02", "Bordado de logo", 5.00, 2.20, true, true);
@@ -118,7 +111,6 @@ public final class DatosPrueba {
         gs.registrarPaquete(uniforme);
         gs.registrarPaquete(kit);
 
-        // ------------------------------------------------ Clientes (RF03)
         GestorClientes gc = s.getClientes();
         Cliente rosa = new ClienteMinorista("45678912", "Rosa Quispe Mamani", "987654321",
                 "rosa.quispe@gmail.com", "Av. Aviación 1450, La Victoria");
@@ -136,10 +128,8 @@ public final class DatosPrueba {
         gc.registrar(minera);
         gc.registrar(huaman);
 
-        // ------------------------------------------------ Pedidos en distintos estados (RF05, RF06, RF07)
         GestorPedidos gp = s.getPedidos();
 
-        // 1. Entregado a tiempo, con defectuosos reconfeccionados y factura
         Pedido p1 = nuevo(gp, norte, ana, hoy.minusDays(25), hoy.minusDays(8));
         p1.agregarDetalle(new DetallePedido(poloPima, "negro", Talla.S, 60));
         p1.agregarDetalle(new DetallePedido(poloPima, "negro", Talla.M, 100));
@@ -158,7 +148,6 @@ public final class DatosPrueba {
         p1.setFechaEntregaReal(hoy.minusDays(9));
         p1.getComprobante().setFecha(hoy.minusDays(9));
 
-        // 2. Uniformes escolares en confección
         Pedido p2 = nuevo(gp, colegio, luis, hoy.minusDays(12), hoy.plusDays(6));
         p2.agregarPaquete(new DetallePaquete(uniforme, Talla.M, "azul marino", 50));
         p2.agregarPaquete(new DetallePaquete(uniforme, Talla.L, "azul marino", 30));
@@ -167,7 +156,6 @@ public final class DatosPrueba {
         gp.iniciarCorte(p2, maria);
         gp.iniciarConfeccion(p2, maria);
 
-        // 3. Casacas corporativas con bordado, confirmadas
         Pedido p3 = nuevo(gp, minera, ana, hoy.minusDays(5), hoy.plusDays(14));
         p3.agregarDetalle(new DetallePedido(casacaCorp, "negro", Talla.M, 40));
         p3.agregarDetalle(new DetallePedido(casacaCorp, "negro", Talla.L, 30));
@@ -176,14 +164,12 @@ public final class DatosPrueba {
         registrar(gp, p3);
         gp.confirmar(p3, p3.getMontoAdelantoRequerido(), ana);
 
-        // 4. Jeans de cliente minorista, recién registrado (pendiente de adelanto)
         Pedido p4 = nuevo(gp, rosa, ana, hoy.minusDays(1), hoy.plusDays(12));
         p4.agregarDetalle(new DetallePedido(jeanClasico, "azul", Talla.S, 15));
         p4.agregarDetalle(new DetallePedido(jeanClasico, "azul", Talla.M, 25));
         p4.agregarDetalle(new DetallePedido(jeanClasico, "azul", Talla.L, 20));
         registrar(gp, p4);
 
-        // 5. Jeans en control de calidad con defectuosos pendientes
         Pedido p5 = nuevo(gp, huaman, luis, hoy.minusDays(15), hoy.plusDays(3));
         p5.agregarDetalle(new DetallePedido(jeanSlim, "negro", Talla.S, 30));
         p5.agregarDetalle(new DetallePedido(jeanSlim, "negro", Talla.M, 40));
@@ -195,14 +181,12 @@ public final class DatosPrueba {
         gp.terminarConfeccion(p5, jorge);
         gp.registrarControlCalidad(p5, new int[]{2, 0, 3, 0}, jorge);
 
-        // 6. Cancelado antes del corte (adelanto devuelto)
         Pedido p6 = nuevo(gp, rosa, luis, hoy.minusDays(20), hoy.minusDays(5));
         p6.agregarDetalle(new DetallePedido(poloPima, "blanco", Talla.M, 50));
         registrar(gp, p6);
         gp.confirmar(p6, p6.getMontoAdelantoRequerido(), luis);
         gp.cancelar(p6, luis, "El cliente cambió de proveedor");
 
-        // 7. Kits corporativos listos para despacho
         Pedido p7 = nuevo(gp, minera, ana, hoy.minusDays(18), hoy.plusDays(1));
         p7.agregarPaquete(new DetallePaquete(kit, Talla.M, "negro", 20));
         p7.agregarPaquete(new DetallePaquete(kit, Talla.L, "negro", 15));
@@ -214,7 +198,6 @@ public final class DatosPrueba {
         gp.terminarAcabado(p7, jorge);
         gp.registrarControlCalidad(p7, new int[]{0, 0, 0, 0}, jorge);
 
-        // 8. Polos escolares estampados, entregados con retraso
         Pedido p8 = nuevo(gp, colegio, luis, hoy.minusDays(30), hoy.minusDays(12));
         p8.agregarDetalle(new DetallePedido(poloEscolar, "blanco", Talla.S, 40));
         p8.agregarDetalle(new DetallePedido(poloEscolar, "blanco", Talla.M, 80));
@@ -237,7 +220,6 @@ public final class DatosPrueba {
         return p;
     }
 
-    /** Los pedidos históricos se guardan sin validar la fecha (ya están en el pasado). */
     private static void registrar(GestorPedidos gp, Pedido p) {
         gp.guardar(p);
         p.cambiarEstado(EstadoPedido.REGISTRADO, p.getEjecutivo().getNombreCompleto(), "Pedido registrado");

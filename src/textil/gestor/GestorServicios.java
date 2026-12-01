@@ -7,17 +7,13 @@ import textil.modelo.ServicioAcabado;
 
 /**
  * RF04 - Servicios de acabado y paquetes promocionales.
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class GestorServicios {
-
     private ServicioAcabado[] servicios = new ServicioAcabado[10];
     private int cantidadServicios = 0;
     private PaquetePromocional[] paquetes = new PaquetePromocional[10];
     private int cantidadPaquetes = 0;
-
-    // ================================================================ SERVICIOS
 
     public String registrarServicio(ServicioAcabado s) {
         String error = s.validar();
@@ -82,8 +78,6 @@ public class GestorServicios {
         return Arrays.copyOf(servicios, cantidadServicios);
     }
 
-    // ================================================================ PAQUETES
-
     public String registrarPaquete(PaquetePromocional p) {
         String error = p.validar();
         if (error != null) {
@@ -112,7 +106,7 @@ public class GestorServicios {
         if (otro != null && otro != paquetes[i]) {
             return "Ya existe otro paquete con el código " + nuevo.getCodigo() + ".";
         }
-        paquetes[i] = nuevo; // los pedidos ya registrados guardan su propio precio
+        paquetes[i] = nuevo;
         return null;
     }
 
@@ -137,7 +131,6 @@ public class GestorServicios {
         return Arrays.copyOf(paquetes, cantidadPaquetes);
     }
 
-    /** Paquetes cuyas prendas están todas activas. */
     public PaquetePromocional[] listarPaquetesDisponibles() {
         PaquetePromocional[] r = new PaquetePromocional[cantidadPaquetes];
         int n = 0;

@@ -1,12 +1,10 @@
 package textil.modelo;
 
 /**
- * Opciones de menú del sistema. Cada rol habilita un subconjunto (RF09).
- *
+ * Opciones de menú del sistema.
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public final class Opcion {
-
     public static final String EMPLEADOS = "Gestión de Personal";
     public static final String MODELOS = "Modelos de Prendas";
     public static final String MATERIA_PRIMA = "Telas e Insumos";

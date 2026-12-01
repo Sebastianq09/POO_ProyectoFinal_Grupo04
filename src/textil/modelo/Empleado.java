@@ -4,13 +4,10 @@ import textil.interfaces.Autenticable;
 import textil.util.Validador;
 
 /**
- * Empleado de la empresa. Es abstracta: cada rol es una subclase que define
- * su nombre de rol y las opciones de menú a las que tiene acceso (polimorfismo).
- *
+ * Empleado de la empresa.
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public abstract class Empleado extends Persona implements Autenticable {
-
     protected String apellidos;
     protected String usuario;
     protected String contrasena;
@@ -22,10 +19,8 @@ public abstract class Empleado extends Persona implements Autenticable {
         this.contrasena = contrasena == null ? "" : contrasena;
     }
 
-    /** Nombre del rol (Administrador, Ejecutivo de Ventas, Jefe de Producción). */
     public abstract String getRol();
 
-    /** Opciones de menú habilitadas para el rol. */
     public abstract String[] getOpciones();
 
     public boolean tieneAcceso(String opcion) {

@@ -2,11 +2,9 @@ package textil.modelo;
 
 /**
  * Polo: costo = tela + costura.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class Polo extends ModeloPrenda {
-
     public static final String TIPO = "Polo";
 
     public Polo(String codigo, String nombre, Tela telaPrincipal, double[] consumoPorTalla,

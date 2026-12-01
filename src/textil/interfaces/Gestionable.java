@@ -2,11 +2,6 @@ package textil.interfaces;
 
 /**
  * Operaciones CRUD que implementan todos los gestores.
- * Los métodos que modifican datos devuelven null si la operación fue exitosa
- * o un mensaje con la causa del error.
- *
- * @param <T> tipo de objeto que se gestiona
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public interface Gestionable<T> {

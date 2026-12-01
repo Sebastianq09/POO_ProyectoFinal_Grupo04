@@ -20,12 +20,9 @@ import textil.modelo.ServicioAcabado;
 
 /**
  * RF04 - Servicios de acabado y paquetes promocionales (solo Administrador).
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class ServiciosPaquetesFrame extends VentanaBase {
-
-    // ---- servicios
     private final JTextField txtSCodigo = new JTextField(8);
     private final JTextField txtSNombre = new JTextField(18);
     private final JTextField txtSPrecio = new JTextField(6);
@@ -37,7 +34,6 @@ public class ServiciosPaquetesFrame extends VentanaBase {
     private final JTable tablaServ = crearTabla(modeloServ);
     private String servSeleccionado;
 
-    // ---- paquetes
     private final JTextField txtPCodigo = new JTextField(8);
     private final JTextField txtPNombre = new JTextField(18);
     private final JTextField txtPPrecio = new JTextField(8);
@@ -64,8 +60,6 @@ public class ServiciosPaquetesFrame extends VentanaBase {
         cargarPaquetes();
         recargarCombos();
     }
-
-    // ================================================================ SERVICIOS
 
     private JPanel crearPanelServicios() {
         JPanel form = panelFormulario("Datos del servicio");
@@ -190,8 +184,6 @@ public class ServiciosPaquetesFrame extends VentanaBase {
         }
     }
 
-    // ================================================================ PAQUETES
-
     private JPanel crearPanelPaquetes() {
         JPanel form = panelFormulario("Datos del paquete");
         agregarCampo(form, 0, 0, "Código:", txtPCodigo);
@@ -310,7 +302,6 @@ public class ServiciosPaquetesFrame extends VentanaBase {
                 borrador.getPrecioRegular(), borrador.getPrendasPorPaquete()));
     }
 
-    /** Construye el paquete definitivo copiando la composición del borrador. */
     private PaquetePromocional leerPaquete() {
         PaquetePromocional p = new PaquetePromocional(texto(txtPCodigo), texto(txtPNombre),
                 leerDouble(txtPPrecio, "Precio promocional"));

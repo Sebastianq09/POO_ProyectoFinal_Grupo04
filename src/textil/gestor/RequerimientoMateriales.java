@@ -8,14 +8,11 @@ import textil.modelo.Tela;
 
 /**
  * Acumula la tela (con 5% de merma) y los insumos que requiere un pedido.
- * Usa arreglos paralelos: telas[i] requiere metros[i].
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class RequerimientoMateriales {
-
     private Tela[] telas = new Tela[10];
-    private double[] metros = new double[10];     // incluye merma
+    private double[] metros = new double[10];
     private double[] mermas = new double[10];
     private int cantidadTelas = 0;
 
@@ -23,9 +20,8 @@ public class RequerimientoMateriales {
     private int[] cantidades = new int[10];
     private int cantidadInsumos = 0;
 
-    private String error; // ej.: no existe la tela en el color solicitado
+    private String error;
 
-    /** Agrega lo que necesitan 'cantidad' prendas de un modelo en una talla y color. */
     public void agregar(ModeloPrenda modelo, Talla talla, String color, int cantidad,
             GestorInventario inventario, double porcentajeMerma) {
         Tela tela = inventario.buscarTela(modelo.getTelaPrincipal().getTipo(), color);

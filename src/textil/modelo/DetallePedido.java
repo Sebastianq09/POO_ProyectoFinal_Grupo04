@@ -2,12 +2,9 @@ package textil.modelo;
 
 /**
  * Línea del pedido: modelo, color, talla y cantidad.
- * El precio se copia al registrar para que no cambie si luego se modifica el modelo.
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class DetallePedido {
-
     private ModeloPrenda modelo;
     private String color;
     private Talla talla;
@@ -21,7 +18,7 @@ public class DetallePedido {
         this.talla = talla;
         this.cantidad = cantidad;
         this.precioUnitario = modelo.getPrecioVenta();
-        this.costoUnitario = modelo.calcularCostoProduccion(talla); // polimorfismo
+        this.costoUnitario = modelo.calcularCostoProduccion(talla);
     }
 
     public double getSubtotal() {

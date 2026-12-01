@@ -4,13 +4,10 @@ import java.time.LocalDate;
 import textil.interfaces.Calculable;
 
 /**
- * Pedido de producción (RF05, RF06). Contiene arreglos de detalles de prendas,
- * servicios, paquetes y el historial de cambios de estado.
- *
+ * Pedido de producción (RF05, RF06).
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class Pedido implements Calculable {
-
     public static final double MERMA = 0.05;
     public static final double PORCENTAJE_ADELANTO = 0.50;
     public static final int MINIMO_PRENDAS = 50;
@@ -52,10 +49,8 @@ public class Pedido implements Calculable {
         this.ejecutivo = ejecutivo;
         this.fechaRegistro = LocalDate.now();
         this.fechaEntrega = fechaEntrega;
-        this.estado = null; // aún no registrado
+        this.estado = null;
     }
-
-    // ------------------------------------------------------------ detalles
 
     public boolean agregarDetalle(DetallePedido d) {
         if (cantidadDetalles >= detalles.length) {
@@ -98,7 +93,6 @@ public class Pedido implements Calculable {
         cantidadPaquetes = quitar(paquetes, cantidadPaquetes, indice);
     }
 
-    /** Elimina un elemento de un arreglo desplazando los siguientes. Devuelve la nueva cantidad. */
     private int quitar(Object[] arreglo, int cantidad, int indice) {
         if (indice < 0 || indice >= cantidad) {
             return cantidad;
@@ -109,8 +103,6 @@ public class Pedido implements Calculable {
         arreglo[cantidad - 1] = null;
         return cantidad - 1;
     }
-
-    // ------------------------------------------------------------ cantidades
 
     public int getTotalPrendasSueltas() {
         int total = 0;
@@ -132,7 +124,6 @@ public class Pedido implements Calculable {
         return getTotalPrendasSueltas() + getTotalPrendasPaquetes();
     }
 
-    /** Prendas de una talla (sueltas y de paquetes), usado en control de calidad. */
     public int getPrendasPorTalla(Talla talla) {
         int total = 0;
         for (int i = 0; i < cantidadDetalles; i++) {
@@ -148,8 +139,6 @@ public class Pedido implements Calculable {
         return total;
     }
 
-    // ------------------------------------------------------------ montos (Calculable)
-
     public double calcularSubtotalPrendas() {
         double total = 0;
         for (int i = 0; i < cantidadDetalles; i++) {
@@ -158,7 +147,6 @@ public class Pedido implements Calculable {
         return total;
     }
 
-    /** El descuento depende del tipo de cliente (polimorfismo). */
     public double calcularDescuento() {
         return cliente.calcularDescuento(this);
     }
@@ -205,8 +193,6 @@ public class Pedido implements Calculable {
         return redondear(calcularTotal() - pagado);
     }
 
-    // ------------------------------------------------------------ costos (para margen)
-
     public double getCostoPrendas() {
         double total = 0;
         for (int i = 0; i < cantidadDetalles; i++) {
@@ -236,8 +222,6 @@ public class Pedido implements Calculable {
         return getCostoPrendas() + getCostoServicios() + getCostoPaquetes();
     }
 
-    // ------------------------------------------------------------ reglas
-
     public boolean tieneServicioLogo() {
         for (int i = 0; i < cantidadServicios; i++) {
             if (servicios[i].getServicio().isEsLogo()) {
@@ -252,7 +236,6 @@ public class Pedido implements Calculable {
         return false;
     }
 
-    /** true si incluye estampado o bordado: debe pasar por la etapa "En Acabado". */
     public boolean requiereEtapaAcabado() {
         for (int i = 0; i < cantidadServicios; i++) {
             if (servicios[i].getServicio().isRequiereEtapaAcabado()) {
@@ -299,8 +282,6 @@ public class Pedido implements Calculable {
                 && !fechaEntregaReal.isAfter(fechaEntrega);
     }
 
-    // ------------------------------------------------------------ defectuosos
-
     public void registrarDefectuosos(int[] cantidades) {
         for (int i = 0; i < cantidades.length; i++) {
             defectuososPendientes[i] += cantidades[i];
@@ -341,8 +322,6 @@ public class Pedido implements Calculable {
     public static double redondear(double valor) {
         return Math.round(valor * 100.0) / 100.0;
     }
-
-    // ------------------------------------------------------------ getters / setters
 
     public int getNumero() {
         return numero;

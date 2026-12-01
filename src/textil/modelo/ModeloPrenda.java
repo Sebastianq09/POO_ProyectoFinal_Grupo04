@@ -5,25 +5,22 @@ import textil.interfaces.Validable;
 import textil.util.Validador;
 
 /**
- * Modelo de prenda (RF02). Clase abstracta: el costo de producción se resuelve
- * por polimorfismo en cada subclase (Polo, Jean, Casaca).
- *
+ * Modelo de prenda (RF02).
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public abstract class ModeloPrenda implements Costeable, Validable {
-
     public static final int MAX_INSUMOS = 3;
 
     protected String codigo;
     protected String nombre;
-    protected Tela telaPrincipal;          // tela de referencia (tipo y costo por metro)
-    protected double[] consumoPorTalla;    // metros por prenda, índice = Talla.ordinal()
+    protected Tela telaPrincipal;
+    protected double[] consumoPorTalla;
     protected int minutosConfeccion;
     protected double precioVenta;
     protected double costoCostura;
     protected boolean activo;
-    protected Insumo[] insumos;            // insumos requeridos por prenda
-    protected int[] cantidadesInsumo;      // cantidad de cada insumo por prenda
+    protected Insumo[] insumos;
+    protected int[] cantidadesInsumo;
     protected int cantidadInsumos;
 
     public ModeloPrenda(String codigo, String nombre, Tela telaPrincipal, double[] consumoPorTalla,
@@ -41,17 +38,13 @@ public abstract class ModeloPrenda implements Costeable, Validable {
         this.cantidadInsumos = 0;
     }
 
-    /** Polo, Jean o Casaca. */
     public abstract String getTipo();
 
-    /** Explicación del cálculo del costo (se muestra en la GUI). */
     public abstract String getDetalleCosto(Talla talla);
 
-    /** Método polimórfico: cada subclase lo sobrescribe. */
     @Override
     public abstract double calcularCostoProduccion(Talla talla);
 
-    /** Costo de la tela de una prenda en la talla indicada. */
     protected double costoTela(Talla talla) {
         return getConsumo(talla) * telaPrincipal.getCostoMetro();
     }

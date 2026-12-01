@@ -22,11 +22,9 @@ import textil.modelo.Pedido;
 
 /**
  * RF07 - Facturación automática al momento del despacho.
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class FacturacionDialog extends JDialog {
-
     private final Pedido pedido;
     private final JRadioButton rbBoleta = new JRadioButton("Boleta", true);
     private final JRadioButton rbFactura = new JRadioButton("Factura");
@@ -94,7 +92,6 @@ public class FacturacionDialog extends JDialog {
         vistaPrevia();
     }
 
-    /** Crea el objeto de la subclase de comprobante elegida. */
     private Comprobante crearComprobante() {
         String doc = txtDoc.getText().trim();
         String nombre = txtNombre.getText().trim();

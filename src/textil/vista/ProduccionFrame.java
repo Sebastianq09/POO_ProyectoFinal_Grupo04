@@ -18,11 +18,9 @@ import textil.util.Fechas;
 
 /**
  * RF06 - Avance de producción y control de calidad (Jefe de Producción).
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class ProduccionFrame extends VentanaBase {
-
     private final DefaultTableModel modelo = modeloTabla(new String[]{"N°", "Cliente", "Entrega", "Prendas",
         "Acabado", "Defectuosas pend.", "Estado", "Siguiente paso"});
     private final JTable tabla = crearTabla(modelo);
@@ -124,7 +122,6 @@ public class ProduccionFrame extends VentanaBase {
         if (resultado != null) {
             error(resultado);
         } else {
-            // el mensaje de éxito se arma después de la operación para mostrar los datos actualizados
             if (tipo.equals("corte")) {
                 exito = String.format("Corte iniciado. Tela descontada: %.2f m (merma %.2f m).",
                         p.getMetrosConsumidos(), p.getMetrosMerma());

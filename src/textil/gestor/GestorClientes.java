@@ -5,12 +5,10 @@ import textil.interfaces.Gestionable;
 import textil.modelo.Cliente;
 
 /**
- * RF03 - Gestión de Clientes. Arreglo de objetos con documento único.
- *
+ * RF03 - Gestión de Clientes.
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class GestorClientes implements Gestionable<Cliente> {
-
     private Cliente[] clientes = new Cliente[10];
     private int cantidad = 0;
 
@@ -44,7 +42,6 @@ public class GestorClientes implements Gestionable<Cliente> {
         if (otro >= 0 && otro != i) {
             return "Ya existe otro cliente con el documento " + nuevo.getDocumento() + ".";
         }
-        // los pedidos pasan a referenciar el cliente actualizado (puede haber cambiado de tipo)
         Sistema.getInstancia().getPedidos().reemplazarCliente(clientes[i], nuevo);
         clientes[i] = nuevo;
         return null;

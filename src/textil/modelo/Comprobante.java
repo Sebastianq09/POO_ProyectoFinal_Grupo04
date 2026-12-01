@@ -6,13 +6,10 @@ import textil.interfaces.Validable;
 import textil.util.Fechas;
 
 /**
- * Comprobante de pago (RF07). Clase abstracta: Boleta y Factura definen su
- * serie, su tipo y sus propias validaciones.
- *
+ * Comprobante de pago (RF07).
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public abstract class Comprobante implements Calculable, Validable {
-
     protected int numero;
     protected LocalDate fecha;
     protected Pedido pedido;
@@ -57,7 +54,6 @@ public abstract class Comprobante implements Calculable, Validable {
         return Pedido.redondear(calcularTotal() - getAdelantoDescontado());
     }
 
-    /** Texto del comprobante con el detalle de cada concepto. */
     public String generarTexto() {
         StringBuilder sb = new StringBuilder();
         String linea = "--------------------------------------------------------------------------\n";

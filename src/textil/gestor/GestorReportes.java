@@ -17,11 +17,9 @@ import textil.util.Fechas;
 
 /**
  * RF08 - Reportes gerenciales generados a partir de los arreglos de objetos.
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class GestorReportes {
-
     private Sistema sistema() {
         return Sistema.getInstancia();
     }
@@ -34,11 +32,7 @@ public class GestorReportes {
         return String.format("%,.2f", v);
     }
 
-    // =========================================================== 1. Producción
-
-    /** Prendas producidas/pedidas por modelo, talla y color (pedidos no cancelados). */
     public TablaReporte reporteProduccion(LocalDate desde, LocalDate hasta) {
-        // arreglos paralelos para agrupar por (modelo, talla, color)
         ModeloPrenda[] modelos = new ModeloPrenda[100];
         Talla[] tallas = new Talla[100];
         String[] colores = new String[100];
@@ -65,7 +59,6 @@ public class GestorReportes {
                 }
             }
         }
-        // ordenar por código de modelo y talla (burbuja)
         for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - 1 - i; j++) {
                 int cmp = modelos[j].getCodigo().compareTo(modelos[j + 1].getCodigo());
@@ -98,7 +91,7 @@ public class GestorReportes {
             }
         }
         if (n == modelos.length) {
-            return n; // límite del arreglo alcanzado
+            return n;
         }
         modelos[n] = m;
         tallas[n] = t;
@@ -106,8 +99,6 @@ public class GestorReportes {
         cantidades[n] = cantidad;
         return n + 1;
     }
-
-    // =========================================================== 2. Consumo, merma y defectuosos
 
     public TablaReporte reporteConsumoTela(LocalDate desde, LocalDate hasta) {
         Pedido[] pedidos = sistema().getPedidos().listar();
@@ -120,7 +111,7 @@ public class GestorReportes {
         for (int i = 0; i < pedidos.length; i++) {
             Pedido p = pedidos[i];
             if (p.getMetrosConsumidos() <= 0 || !Fechas.enRango(p.getFechaRegistro(), desde, hasta)) {
-                continue; // solo pedidos que ya pasaron por corte
+                continue;
             }
             double pct = p.getMetrosConsumidos() == 0 ? 0 : p.getMetrosMerma() * 100 / p.getMetrosConsumidos();
             r.agregarFila(new Object[]{p.getNumeroTexto(), p.getCliente().getNombre(), p.getEstado().toString(),
@@ -157,8 +148,6 @@ public class GestorReportes {
         r.setResumen(telas.length + " telas y " + insumos.length + " insumos por debajo del stock mínimo");
         return r;
     }
-
-    // =========================================================== 3. Productividad
 
     public TablaReporte reporteVentasPorEjecutivo(LocalDate desde, LocalDate hasta) {
         Empleado[] empleados = sistema().getEmpleados().listar();
@@ -239,9 +228,6 @@ public class GestorReportes {
         return r;
     }
 
-    // =========================================================== 4. Ingresos y margen
-
-    /** Ingresos (sin IGV) y margen de los pedidos entregados en el rango, por concepto. */
     public TablaReporte reporteIngresosMargen(LocalDate desde, LocalDate hasta) {
         String[] conceptos = {"Polo", "Jean", "Casaca", "(-) Descuentos a clientes", "Servicios de acabado",
             "Paquetes promocionales"};

@@ -26,11 +26,9 @@ import textil.util.Fechas;
 
 /**
  * RF05 - Registro de pedidos de producción (Ejecutivo de Ventas).
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class NuevoPedidoFrame extends VentanaBase {
-
     private final JComboBox<Cliente> cboCliente = new JComboBox<>();
     private final JTextField txtFechaEntrega = new JTextField(10);
     private final JLabel lblCapacidad = new JLabel(" ");
@@ -59,7 +57,6 @@ public class NuevoPedidoFrame extends VentanaBase {
         super("Nuevo Pedido", 1050, 720);
         add(titulo("Registro de Pedido de Producción"), BorderLayout.NORTH);
 
-        // ---- cabecera
         JPanel cab = panelFormulario("Datos generales");
         Cliente[] clientes = sistema.getClientes().listar();
         for (int i = 0; i < clientes.length; i++) {
@@ -72,10 +69,9 @@ public class NuevoPedidoFrame extends VentanaBase {
                 + "   (N° correlativo se asigna al registrar)"));
         agregarCampo(cab, 1, 1, "Capacidad de planta:", lblCapacidad);
 
-        // ---- prendas
         JPanel pPrenda = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pPrenda.setBorder(BorderFactory.createTitledBorder("Agregar prenda (modelo, color, talla, cantidad)"));
-        ModeloPrenda[] modelos = sistema.getModelos().listarActivos(); // los descontinuados no aparecen
+        ModeloPrenda[] modelos = sistema.getModelos().listarActivos();
         for (int i = 0; i < modelos.length; i++) {
             cboModelo.addItem(modelos[i]);
         }
@@ -90,7 +86,6 @@ public class NuevoPedidoFrame extends VentanaBase {
         pPrenda.add(btnAgregarPrenda);
         pPrenda.add(lblPrecioModelo);
 
-        // ---- servicios
         JPanel pServ = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pServ.setBorder(BorderFactory.createTitledBorder("Servicio de acabado (se aplica a todas las prendas sueltas)"));
         ServicioAcabado[] servicios = sistema.getServicios().listarServicios();
@@ -101,7 +96,6 @@ public class NuevoPedidoFrame extends VentanaBase {
         pServ.add(cboServicio);
         pServ.add(btnAgregarServ);
 
-        // ---- paquetes
         JPanel pPaq = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pPaq.setBorder(BorderFactory.createTitledBorder("Paquete promocional (todas sus prendas en la talla y color elegidos)"));
         PaquetePromocional[] paquetes = sistema.getServicios().listarPaquetesDisponibles();
@@ -127,7 +121,6 @@ public class NuevoPedidoFrame extends VentanaBase {
         norte.add(cab, BorderLayout.NORTH);
         norte.add(agregar, BorderLayout.CENTER);
 
-        // ---- detalle y botones
         JButton btnQuitar = boton("Quitar ítem seleccionado");
         JButton btnStock = boton("Consultar stock de telas");
         JButton btnRegistrar = boton("Validar y registrar pedido");
@@ -148,7 +141,6 @@ public class NuevoPedidoFrame extends VentanaBase {
         centro.add(sur, BorderLayout.SOUTH);
         add(centro, BorderLayout.CENTER);
 
-        // ---- eventos
         cboModelo.addActionListener(e -> actualizarColoresModelo());
         cboPaquete.addActionListener(e -> actualizarColoresPaquete());
         cboCliente.addActionListener(e -> actualizarResumen());
@@ -180,7 +172,6 @@ public class NuevoPedidoFrame extends VentanaBase {
         actualizarCapacidad();
     }
 
-    /** Colores en los que existe la tela principal del modelo seleccionado. */
     private void actualizarColoresModelo() {
         cboColor.removeAllItems();
         ModeloPrenda m = (ModeloPrenda) cboModelo.getSelectedItem();
@@ -194,7 +185,6 @@ public class NuevoPedidoFrame extends VentanaBase {
         lblPrecioModelo.setText(String.format("S/ %.2f c/u", m.getPrecioVenta()));
     }
 
-    /** Colores disponibles en las telas de TODAS las prendas del paquete. */
     private void actualizarColoresPaquete() {
         cboColorPaq.removeAllItems();
         PaquetePromocional p = (PaquetePromocional) cboPaquete.getSelectedItem();
@@ -286,7 +276,6 @@ public class NuevoPedidoFrame extends VentanaBase {
             error("Seleccione un ítem de la tabla.");
             return;
         }
-        // las filas se muestran en orden: prendas, servicios, paquetes
         int nDet = pedido.getCantidadDetalles();
         int nServ = pedido.getCantidadServicios();
         if (fila < nDet) {

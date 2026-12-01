@@ -19,11 +19,9 @@ import textil.modelo.Tela;
 
 /**
  * RF02 - Gestión de Modelos de Prendas (solo Administrador).
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class ModelosFrame extends VentanaBase {
-
     private final JTextField txtCodigo = new JTextField(8);
     private final JTextField txtNombre = new JTextField(18);
     private final JComboBox<String> cboTipo = new JComboBox<>(new String[]{Polo.TIPO, Jean.TIPO, Casaca.TIPO});
@@ -97,7 +95,6 @@ public class ModelosFrame extends VentanaBase {
             insumos.add(txtCantInsumo[i]);
         }
         agregarCampo(form, 4, 0, "Insumos por prenda:", insumos);
-        // los paneles de extras e insumos ocupan el ancho completo
         java.awt.GridBagLayout gbl = (java.awt.GridBagLayout) form.getLayout();
         java.awt.GridBagConstraints c = gbl.getConstraints(extras);
         c.gridwidth = 5;
@@ -138,7 +135,6 @@ public class ModelosFrame extends VentanaBase {
         cargarTabla();
     }
 
-    /** Muestra solo los costos que aplican a cada tipo de prenda. */
     private void actualizarCamposTipo() {
         String tipo = (String) cboTipo.getSelectedItem();
         if (Jean.TIPO.equals(tipo)) {
@@ -306,7 +302,7 @@ public class ModelosFrame extends VentanaBase {
             modelo.addRow(new Object[]{m.getCodigo(), m.getNombre(), m.getTipo(), m.getTelaPrincipal().getTipo(),
                 c[0] + " / " + c[1] + " / " + c[2] + " / " + c[3], m.getMinutosConfeccion(),
                 fmt(m.getPrecioVenta()),
-                fmt(m.calcularCostoProduccion(Talla.M)), // polimorfismo
+                fmt(m.calcularCostoProduccion(Talla.M)),
                 m.getDetalleCosto(Talla.M), m.getEstado()});
         }
     }

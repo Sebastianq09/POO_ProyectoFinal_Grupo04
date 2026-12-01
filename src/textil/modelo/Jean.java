@@ -2,11 +2,9 @@ package textil.modelo;
 
 /**
  * Jean: costo = tela + costura + proceso de lavado.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class Jean extends ModeloPrenda {
-
     public static final String TIPO = "Jean";
 
     private double costoLavado;

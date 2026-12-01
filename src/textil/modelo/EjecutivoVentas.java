@@ -2,11 +2,9 @@ package textil.modelo;
 
 /**
  * Ejecutivo de Ventas: gestiona clientes, pedidos y cobros.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class EjecutivoVentas extends Empleado {
-
     public static final String ROL = "Ejecutivo de Ventas";
 
     public EjecutivoVentas(String dni, String nombres, String apellidos, String usuario, String contrasena) {

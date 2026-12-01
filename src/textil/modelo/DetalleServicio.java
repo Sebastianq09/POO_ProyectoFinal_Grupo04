@@ -1,13 +1,10 @@
 package textil.modelo;
 
 /**
- * Servicio de acabado solicitado en un pedido. Se aplica a las prendas sueltas
- * del pedido (los paquetes ya traen sus servicios incluidos).
- *
+ * Servicio de acabado solicitado en un pedido.
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class DetalleServicio {
-
     private ServicioAcabado servicio;
     private double precioPorPrenda;
     private double costoPorPrenda;

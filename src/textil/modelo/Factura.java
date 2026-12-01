@@ -4,11 +4,9 @@ import textil.util.Validador;
 
 /**
  * Factura: el sistema exige RUC y razón social (RF07).
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class Factura extends Comprobante {
-
     public static final String TIPO = "Factura";
 
     public Factura(Pedido pedido, String ruc, String razonSocial) {

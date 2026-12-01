@@ -22,13 +22,10 @@ import javax.swing.table.DefaultTableModel;
 import textil.gestor.Sistema;
 
 /**
- * Ventana base de la aplicación. Todas las ventanas heredan de ella los
- * métodos comunes para mensajes, tablas y formularios.
- *
+ * Ventana base de la aplicación.
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public abstract class VentanaBase extends JFrame {
-
     public static final Color COLOR_PRIMARIO = new Color(33, 75, 120);
     public static final Font FUENTE_TITULO = new Font("SansSerif", Font.BOLD, 18);
 
@@ -43,8 +40,6 @@ public abstract class VentanaBase extends JFrame {
         ((JComponent) getContentPane()).setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
     }
 
-    // ------------------------------------------------------------ mensajes
-
     protected void error(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
     }
@@ -58,7 +53,6 @@ public abstract class VentanaBase extends JFrame {
                 JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION;
     }
 
-    /** Muestra el resultado de una operación de un gestor: null = éxito. */
     protected boolean resultado(String error, String mensajeExito) {
         if (error != null) {
             error(error);
@@ -67,8 +61,6 @@ public abstract class VentanaBase extends JFrame {
         info(mensajeExito);
         return true;
     }
-
-    // ------------------------------------------------------------ componentes
 
     protected static JLabel titulo(String texto) {
         JLabel l = new JLabel(texto);
@@ -107,7 +99,6 @@ public abstract class VentanaBase extends JFrame {
         return p;
     }
 
-    /** Agrega una fila "etiqueta: componente" a un panel con GridBagLayout. */
     protected static void agregarCampo(JPanel panel, int fila, String etiqueta, Component componente) {
         agregarCampo(panel, fila, 0, etiqueta, componente);
     }
@@ -130,8 +121,6 @@ public abstract class VentanaBase extends JFrame {
         b.setFocusPainted(false);
         return b;
     }
-
-    // ------------------------------------------------------------ lectura de campos
 
     protected static String texto(JTextField campo) {
         return campo.getText().trim();

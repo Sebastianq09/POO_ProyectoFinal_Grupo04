@@ -2,11 +2,9 @@ package textil.modelo;
 
 /**
  * Casaca: costo = tela + costura + forro + avíos (cierres y broches).
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class Casaca extends ModeloPrenda {
-
     public static final String TIPO = "Casaca";
 
     private double costoForro;

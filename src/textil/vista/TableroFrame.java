@@ -19,11 +19,9 @@ import textil.util.Fechas;
 
 /**
  * RF10 - Tablero de pedidos activos agrupados por etapa de producción con su fecha de entrega.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class TableroFrame extends VentanaBase {
-
     private static final EstadoPedido[] ETAPAS = {
         EstadoPedido.REGISTRADO, EstadoPedido.CONFIRMADO, EstadoPedido.EN_CORTE, EstadoPedido.EN_CONFECCION,
         EstadoPedido.EN_ACABADO, EstadoPedido.CONTROL_CALIDAD, EstadoPedido.LISTO_DESPACHO};
@@ -71,7 +69,6 @@ public class TableroFrame extends VentanaBase {
         int atrasados = 0;
         for (int i = 0; i < ETAPAS.length; i++) {
             Pedido[] lista = sistema.getPedidos().listarPorEstado(ETAPAS[i]);
-            // ordenar por fecha de entrega (burbuja)
             for (int a = 0; a < lista.length - 1; a++) {
                 for (int b = 0; b < lista.length - 1 - a; b++) {
                     if (lista[b].getFechaEntrega().isAfter(lista[b + 1].getFechaEntrega())) {
@@ -97,7 +94,6 @@ public class TableroFrame extends VentanaBase {
                 + "   |   Capacidad de planta: " + sistema.getPedidos().getCapacidadDiaria() + " prendas/día");
     }
 
-    /** Pinta en rojo los pedidos atrasados y en naranja los que vencen pronto. */
     private static class RendererAtraso extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,

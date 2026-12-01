@@ -4,11 +4,9 @@ import textil.util.Validador;
 
 /**
  * Boleta de venta: para personas naturales (DNI) o cualquier cliente que no solicite factura.
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class Boleta extends Comprobante {
-
     public static final String TIPO = "Boleta";
 
     public Boleta(Pedido pedido, String documento, String nombre) {

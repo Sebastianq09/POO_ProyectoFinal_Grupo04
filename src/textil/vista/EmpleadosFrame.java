@@ -16,11 +16,9 @@ import textil.modelo.JefeProduccion;
 
 /**
  * RF01 - Gestión de Personal (solo Administrador).
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class EmpleadosFrame extends VentanaBase {
-
     private final JTextField txtDni = new JTextField(12);
     private final JTextField txtNombres = new JTextField(15);
     private final JTextField txtApellidos = new JTextField(15);
@@ -75,7 +73,6 @@ public class EmpleadosFrame extends VentanaBase {
         cargarTabla();
     }
 
-    /** Crea el objeto de la subclase correspondiente al rol seleccionado. */
     private Empleado leerFormulario() {
         String dni = texto(txtDni);
         String nombres = texto(txtNombres);

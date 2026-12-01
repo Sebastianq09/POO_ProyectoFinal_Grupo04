@@ -18,13 +18,10 @@ import textil.modelo.Talla;
 import textil.util.Fechas;
 
 /**
- * Muestra el detalle completo de un pedido, los materiales que requiere
- * y el historial de cambios de estado (RF06).
- *
+ * Muestra el detalle completo de un pedido, los materiales que requiere y el historial de cambios de estado (RF06).
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class DetallePedidoDialog extends JDialog {
-
     public DetallePedidoDialog(Window owner, Pedido p) {
         super(owner, "Detalle del pedido " + p.getNumeroTexto(), ModalityType.APPLICATION_MODAL);
         setSize(820, 620);

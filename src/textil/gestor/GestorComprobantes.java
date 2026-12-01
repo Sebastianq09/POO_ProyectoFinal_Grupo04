@@ -7,11 +7,9 @@ import textil.modelo.Factura;
 
 /**
  * RF07 - Almacena los comprobantes emitidos y asigna su número correlativo por serie.
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class GestorComprobantes {
-
     private Comprobante[] comprobantes = new Comprobante[20];
     private int cantidad = 0;
     private int correlativoBoleta = 0;

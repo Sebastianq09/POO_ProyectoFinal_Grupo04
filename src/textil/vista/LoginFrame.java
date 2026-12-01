@@ -14,11 +14,9 @@ import textil.modelo.Empleado;
 
 /**
  * RF09 - Inicio de sesión con usuario y contraseña.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class LoginFrame extends VentanaBase {
-
     private final JTextField txtUsuario = new JTextField(15);
     private final JPasswordField txtContrasena = new JPasswordField(15);
     private int intentosFallidos = 0;

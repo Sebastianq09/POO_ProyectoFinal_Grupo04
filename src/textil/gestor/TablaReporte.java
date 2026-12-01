@@ -2,12 +2,9 @@ package textil.gestor;
 
 /**
  * Resultado de un reporte: columnas, filas y un resumen con totales.
- * La GUI lo muestra en un JTable.
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class TablaReporte {
-
     private String[] columnas;
     private Object[][] filas;
     private int cantidadFilas;

@@ -13,12 +13,9 @@ import textil.modelo.Tela;
 
 /**
  * RF04 - Gestión de telas e insumos (solo Administrador).
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class MateriaPrimaFrame extends VentanaBase {
-
-    // ---- telas
     private final JTextField txtTCodigo = new JTextField(8);
     private final JTextField txtTTipo = new JTextField(16);
     private final JTextField txtTColor = new JTextField(10);
@@ -30,7 +27,6 @@ public class MateriaPrimaFrame extends VentanaBase {
     private final JTable tablaTelas = crearTabla(modeloTelas);
     private String telaSeleccionada;
 
-    // ---- insumos
     private final JTextField txtICodigo = new JTextField(8);
     private final JTextField txtINombre = new JTextField(18);
     private final JTextField txtIUnidad = new JTextField(6);
@@ -52,8 +48,6 @@ public class MateriaPrimaFrame extends VentanaBase {
         cargarTelas();
         cargarInsumos();
     }
-
-    // ================================================================ TELAS
 
     private JPanel crearPanelTelas() {
         JPanel form = panelFormulario("Datos de la tela");
@@ -178,8 +172,6 @@ public class MateriaPrimaFrame extends VentanaBase {
                 t.bajoStockMinimo() ? "BAJO MÍNIMO" : "OK"});
         }
     }
-
-    // ================================================================ INSUMOS
 
     private JPanel crearPanelInsumos() {
         JPanel form = panelFormulario("Datos del insumo");

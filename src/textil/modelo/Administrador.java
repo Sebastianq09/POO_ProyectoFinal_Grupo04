@@ -1,13 +1,10 @@
 package textil.modelo;
 
 /**
- * Administrador: gestiona personal, modelos, precios, telas, insumos,
- * servicios, paquetes y consulta reportes gerenciales.
- *
+ * Administrador: gestiona personal, modelos, precios, telas, insumos, servicios, paquetes y consulta reportes gerenciales.
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class Administrador extends Empleado {
-
     public static final String ROL = "Administrador";
 
     public Administrador(String dni, String nombres, String apellidos, String usuario, String contrasena) {

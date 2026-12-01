@@ -20,20 +20,14 @@ import textil.util.Fechas;
 
 /**
  * RF05 - Registro de pedidos con validaciones.
- * RF06 - Gestión del estado del pedido e inventario.
- *
  * @author César Sebastian Porras Urbina (registro y validación, RF05) y Williams Isaac Oroya Torres (flujo de estados, RF06) (Grupo 04)
  */
 public class GestorPedidos {
-
     private Pedido[] pedidos = new Pedido[20];
     private int cantidad = 0;
     private int correlativo = 0;
-    private int capacidadDiaria = 400; // prendas por día que puede confeccionar la planta
+    private int capacidadDiaria = 400;
 
-    // ================================================================ RF05: requerimientos
-
-    /** Calcula la tela (con merma) y los insumos que necesita un pedido. */
     public RequerimientoMateriales calcularRequerimiento(Pedido p) {
         GestorInventario inv = Sistema.getInstancia().getInventario();
         RequerimientoMateriales req = new RequerimientoMateriales();
@@ -52,7 +46,6 @@ public class GestorPedidos {
         return req;
     }
 
-    /** Metros de una tela reservados por pedidos que aún no pasan a corte. */
     public double telaReservada(Tela t, Pedido excluir) {
         double total = 0;
         for (int i = 0; i < cantidad; i++) {
@@ -77,7 +70,6 @@ public class GestorPedidos {
         return total;
     }
 
-    /** Prendas ya comprometidas en la planta que se entregan hasta la fecha indicada. */
     public int prendasComprometidas(LocalDate hasta, Pedido excluir) {
         int total = 0;
         for (int i = 0; i < cantidad; i++) {
@@ -94,12 +86,6 @@ public class GestorPedidos {
         return capacidadDiaria * dias - prendasComprometidas(fechaEntrega, excluir);
     }
 
-    // ================================================================ RF05: validación
-
-    /**
-     * Valida todas las reglas del pedido. Devuelve null si es válido o el mensaje
-     * que indica con precisión la causa del rechazo.
-     */
     public String validarPedido(Pedido p) {
         LocalDate hoy = LocalDate.now();
         if (p.getCliente() == null) {
@@ -169,7 +155,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Registra el pedido en estado "Registrado" solo si cumple todas las validaciones. */
     public String registrar(Pedido p) {
         String error = validarPedido(p);
         if (error != null) {
@@ -180,7 +165,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Asigna el número correlativo y agrega el pedido al arreglo (sin validar). */
     void guardar(Pedido p) {
         p.setNumero(++correlativo);
         if (cantidad == pedidos.length) {
@@ -188,8 +172,6 @@ public class GestorPedidos {
         }
         pedidos[cantidad++] = p;
     }
-
-    // ================================================================ RF06: flujo de estados
 
     private String verificarEstado(Pedido p, EstadoPedido esperado) {
         if (p.getEstado().esFinal()) {
@@ -201,7 +183,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Confirmación: el Ejecutivo registra el pago del adelanto del 50%. */
     public String confirmar(Pedido p, double monto, Empleado responsable) {
         String error = verificarEstado(p, EstadoPedido.REGISTRADO);
         if (error != null) {
@@ -221,7 +202,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Corte: se descuentan la tela (con merma) y los insumos del inventario. */
     public String iniciarCorte(Pedido p, JefeProduccion jefe) {
         String error = verificarEstado(p, EstadoPedido.CONFIRMADO);
         if (error != null) {
@@ -269,7 +249,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Fin de confección: pasa a "En Acabado" si incluye estampado/bordado, si no a control de calidad. */
     public String terminarConfeccion(Pedido p, JefeProduccion jefe) {
         String error = verificarEstado(p, EstadoPedido.EN_CONFECCION);
         if (error != null) {
@@ -294,10 +273,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /**
-     * Control de calidad: registra las prendas defectuosas por talla.
-     * Si no hay defectuosas (ni pendientes de reconfección) el pedido pasa a "Listo para Despacho".
-     */
     public String registrarControlCalidad(Pedido p, int[] defectuosas, JefeProduccion jefe) {
         String error = verificarEstado(p, EstadoPedido.CONTROL_CALIDAD);
         if (error != null) {
@@ -335,7 +310,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Las prendas defectuosas se vuelven a confeccionar (con la tela de merma reservada). */
     public String reconfeccionarDefectuosos(Pedido p, JefeProduccion jefe) {
         String error = verificarEstado(p, EstadoPedido.CONTROL_CALIDAD);
         if (error != null) {
@@ -351,7 +325,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Despacho: se emite el comprobante y el pedido pasa a "Entregado". */
     public String despachar(Pedido p, Comprobante comprobante, Empleado responsable) {
         String error = verificarEstado(p, EstadoPedido.LISTO_DESPACHO);
         if (error != null) {
@@ -369,7 +342,6 @@ public class GestorPedidos {
         return null;
     }
 
-    /** Cancelación: antes del corte se devuelve el adelanto; después queda retenido. */
     public String cancelar(Pedido p, Empleado responsable, String motivo) {
         if (p.getEstado().esFinal()) {
             return "El pedido " + p.getNumeroTexto() + " está " + p.getEstado() + " y ya no puede modificarse.";
@@ -393,8 +365,6 @@ public class GestorPedidos {
         p.cambiarEstado(EstadoPedido.CANCELADO, responsable.getNombreCompleto(), obs);
         return null;
     }
-
-    // ================================================================ consultas
 
     public Pedido buscar(int numero) {
         for (int i = 0; i < cantidad; i++) {
@@ -448,7 +418,6 @@ public class GestorPedidos {
 
     public void reemplazarEmpleado(Empleado anterior, Empleado nuevo) {
         for (int i = 0; i < cantidad; i++) {
-            // si el empleado cambió de rol, el pedido conserva la referencia histórica
             if (pedidos[i].getEjecutivo() == anterior && nuevo instanceof EjecutivoVentas) {
                 pedidos[i].setEjecutivo((EjecutivoVentas) nuevo);
             }

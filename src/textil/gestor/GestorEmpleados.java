@@ -6,12 +6,10 @@ import textil.modelo.Administrador;
 import textil.modelo.Empleado;
 
 /**
- * RF01 - Gestión de Personal. Los empleados se almacenan en un arreglo de objetos.
- *
+ * RF01 - Gestión de Personal.
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class GestorEmpleados implements Gestionable<Empleado> {
-
     private Empleado[] empleados = new Empleado[10];
     private int cantidad = 0;
 
@@ -34,7 +32,6 @@ public class GestorEmpleados implements Gestionable<Empleado> {
         return null;
     }
 
-    /** Reemplaza el empleado con el DNI indicado (permite cambiar de rol). */
     @Override
     public String modificar(String dniOriginal, Empleado nuevo) {
         int indice = indicePorDni(dniOriginal);
@@ -95,7 +92,6 @@ public class GestorEmpleados implements Gestionable<Empleado> {
         return i >= 0 ? empleados[i] : null;
     }
 
-    /** RF09: devuelve el empleado si las credenciales son correctas, o null. */
     public Empleado autenticar(String usuario, String contrasena) {
         for (int i = 0; i < cantidad; i++) {
             if (empleados[i].autenticar(usuario, contrasena)) {

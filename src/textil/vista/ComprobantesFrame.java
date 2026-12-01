@@ -11,11 +11,9 @@ import textil.util.Fechas;
 
 /**
  * RF07 - Consulta de comprobantes emitidos.
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class ComprobantesFrame extends VentanaBase {
-
     private final DefaultTableModel modelo = modeloTabla(new String[]{"Número", "Tipo", "Fecha", "Documento",
         "Cliente", "Pedido", "Total (S/)", "Saldo cobrado (S/)"});
     private final JTable tabla = crearTabla(modelo);

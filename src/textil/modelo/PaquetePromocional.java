@@ -5,13 +5,10 @@ import textil.interfaces.Validable;
 import textil.util.Validador;
 
 /**
- * Paquete promocional (ej. Uniforme Escolar Completo). Se compone de prendas y
- * servicios existentes (agregación) y tiene un precio promocional cerrado (RF04).
- *
+ * Paquete promocional (ej.
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class PaquetePromocional implements Costeable, Validable {
-
     public static final int MAX_ELEMENTOS = 10;
 
     private String codigo;
@@ -64,7 +61,6 @@ public class PaquetePromocional implements Costeable, Validable {
         return true;
     }
 
-    /** Número de prendas que contiene un paquete. */
     public int getPrendasPorPaquete() {
         int total = 0;
         for (int i = 0; i < cantidadPrendas; i++) {
@@ -73,7 +69,6 @@ public class PaquetePromocional implements Costeable, Validable {
         return total;
     }
 
-    /** Precio que tendría el paquete si se comprara cada elemento por separado. */
     public double getPrecioRegular() {
         double total = 0;
         for (int i = 0; i < cantidadPrendas; i++) {
@@ -85,7 +80,6 @@ public class PaquetePromocional implements Costeable, Validable {
         return total;
     }
 
-    /** Costo de producción de un paquete en la talla indicada (usa el polimorfismo de las prendas). */
     @Override
     public double calcularCostoProduccion(Talla talla) {
         double costo = 0;
@@ -125,7 +119,6 @@ public class PaquetePromocional implements Costeable, Validable {
         return false;
     }
 
-    /** Cuando se modifica un modelo, el paquete pasa a referenciar la nueva versión. */
     public void reemplazarPrenda(ModeloPrenda anterior, ModeloPrenda nuevo) {
         for (int i = 0; i < cantidadPrendas; i++) {
             if (prendas[i] == anterior) {
@@ -143,7 +136,6 @@ public class PaquetePromocional implements Costeable, Validable {
         return false;
     }
 
-    /** Un paquete solo puede venderse si todas sus prendas siguen activas. */
     public boolean estaDisponible() {
         for (int i = 0; i < cantidadPrendas; i++) {
             if (!prendas[i].isActivo()) {

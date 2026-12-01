@@ -6,17 +6,13 @@ import textil.modelo.Tela;
 
 /**
  * RF04 - Gestión de Materia Prima: telas e insumos (avíos), cada uno en su arreglo.
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class GestorInventario {
-
     private Tela[] telas = new Tela[10];
     private int cantidadTelas = 0;
     private Insumo[] insumos = new Insumo[10];
     private int cantidadInsumos = 0;
-
-    // ================================================================ TELAS
 
     public String registrarTela(Tela t) {
         String error = t.validar();
@@ -36,7 +32,6 @@ public class GestorInventario {
         return null;
     }
 
-    /** Modifica los datos de la tela manteniendo el mismo objeto (el código no cambia). */
     public String modificarTela(String codigo, Tela datos) {
         Tela t = buscarTela(codigo);
         if (t == null) {
@@ -90,7 +85,6 @@ public class GestorInventario {
         return Arrays.copyOf(telas, cantidadTelas);
     }
 
-    /** Tipos de tela distintos (para filtros de la GUI). */
     public String[] listarTiposTela() {
         String[] tipos = new String[cantidadTelas];
         int n = 0;
@@ -109,7 +103,6 @@ public class GestorInventario {
         return Arrays.copyOf(tipos, n);
     }
 
-    /** Colores disponibles para un tipo de tela (null = todos). */
     public String[] listarColores(String tipo) {
         String[] colores = new String[cantidadTelas];
         int n = 0;
@@ -150,8 +143,6 @@ public class GestorInventario {
         }
         return -1;
     }
-
-    // ================================================================ INSUMOS
 
     public String registrarInsumo(Insumo ins) {
         String error = ins.validar();

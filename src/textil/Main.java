@@ -7,19 +7,15 @@ import textil.vista.LoginFrame;
 
 /**
  * Punto de entrada del Sistema de Gestión de Producción - Empresa Textil Gamarra.
- * Curso: Programación Orientada a Objetos 2026-2.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class Main {
-
     public static void main(String[] args) {
         configurarAspecto();
-        DatosPrueba.cargar(); // datos en memoria (arreglos de objetos)
+        DatosPrueba.cargar();
         SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 
-    /** Aspecto Nimbus y botones de los cuadros de diálogo en español. */
     public static void configurarAspecto() {
         try {
             for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
@@ -29,7 +25,6 @@ public class Main {
                 }
             }
         } catch (Exception e) {
-            // si Nimbus no está disponible se usa el aspecto por defecto
         }
         UIManager.put("OptionPane.yesButtonText", "Sí");
         UIManager.put("OptionPane.noButtonText", "No");

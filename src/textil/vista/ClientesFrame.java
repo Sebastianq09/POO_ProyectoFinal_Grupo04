@@ -15,11 +15,9 @@ import textil.modelo.ClienteMinorista;
 
 /**
  * RF03 - Gestión de Clientes (Ejecutivo de Ventas).
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class ClientesFrame extends VentanaBase {
-
     private final JTextField txtDocumento = new JTextField(12);
     private final JTextField txtNombre = new JTextField(20);
     private final JTextField txtTelefono = new JTextField(10);

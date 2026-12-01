@@ -4,12 +4,9 @@ import textil.modelo.Empleado;
 
 /**
  * Punto de acceso único a todos los gestores (patrón Singleton).
- * Mantiene en memoria los arreglos de objetos mientras la aplicación está abierta.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class Sistema {
-
     private static Sistema instancia;
 
     private final GestorEmpleados empleados = new GestorEmpleados();
@@ -33,7 +30,6 @@ public class Sistema {
         return instancia;
     }
 
-    /** RF09: inicia sesión. Devuelve el empleado autenticado o null. */
     public Empleado iniciarSesion(String usuario, String contrasena) {
         usuarioActual = empleados.autenticar(usuario, contrasena);
         return usuarioActual;

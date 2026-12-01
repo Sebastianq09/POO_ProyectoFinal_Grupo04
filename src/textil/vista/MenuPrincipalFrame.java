@@ -15,13 +15,10 @@ import textil.modelo.Empleado;
 import textil.modelo.Opcion;
 
 /**
- * Menú principal. Las opciones se construyen a partir de getOpciones() del
- * empleado conectado (polimorfismo): cada rol ve solo lo que le corresponde (RF09).
- *
+ * Menú principal.
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public class MenuPrincipalFrame extends VentanaBase {
-
     private final Empleado usuario;
 
     public MenuPrincipalFrame() {

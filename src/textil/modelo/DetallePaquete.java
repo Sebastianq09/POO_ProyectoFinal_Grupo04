@@ -1,13 +1,10 @@
 package textil.modelo;
 
 /**
- * Paquete promocional solicitado en un pedido: todas sus prendas se fabrican
- * en la talla y el color indicados.
- *
+ * Paquete promocional solicitado en un pedido: todas sus prendas se fabrican en la talla y el color indicados.
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class DetallePaquete {
-
     private PaquetePromocional paquete;
     private Talla talla;
     private String color;

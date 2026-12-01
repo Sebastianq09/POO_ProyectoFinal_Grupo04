@@ -4,11 +4,9 @@ import java.time.LocalDateTime;
 
 /**
  * Registro histórico de un cambio de estado del pedido.
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class CambioEstado {
-
     private LocalDateTime fechaHora;
     private EstadoPedido estadoAnterior;
     private EstadoPedido estadoNuevo;

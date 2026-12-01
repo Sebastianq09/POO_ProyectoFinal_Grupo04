@@ -2,11 +2,9 @@ package textil.util;
 
 /**
  * Validaciones de formato reutilizadas por las clases del modelo.
- *
  * @author Sebastian Alejandro Quispe Colque (Grupo 04)
  */
 public final class Validador {
-
     private Validador() {
     }
 

@@ -4,12 +4,10 @@ import textil.interfaces.Validable;
 import textil.util.Validador;
 
 /**
- * Insumo o avío: botones, cierres, etiquetas, hilos, etc. (RF04).
- *
+ * Insumo o avío: botones, cierres, etiquetas, hilos, etc.
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class Insumo implements Validable {
-
     private String codigo;
     private String nombre;
     private String unidad;
@@ -46,7 +44,6 @@ public class Insumo implements Validable {
         return null;
     }
 
-    /** Actualiza los datos manteniendo el mismo objeto (los modelos lo referencian). */
     public void actualizarDatos(Insumo otro) {
         this.nombre = otro.nombre;
         this.unidad = otro.unidad;

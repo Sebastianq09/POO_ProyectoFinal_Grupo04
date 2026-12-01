@@ -12,11 +12,9 @@ import textil.modelo.Tela;
 
 /**
  * RF10 - Consulta del stock de telas por tipo y color antes de registrar un pedido.
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class StockTelasFrame extends VentanaBase {
-
     private static final String TODOS = "(Todos)";
     private final JComboBox<String> cboTipo = new JComboBox<>();
     private final JComboBox<String> cboColor = new JComboBox<>();

@@ -5,17 +5,15 @@ import textil.util.Validador;
 
 /**
  * Servicio de acabado: estampado, bordado de logo, empaque personalizado (RF04).
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class ServicioAcabado implements Validable {
-
     private String codigo;
     private String nombre;
     private double precioPorPrenda;
     private double costoPorPrenda;
-    private boolean requiereEtapaAcabado;  // estampado o bordado -> pasa por "En Acabado"
-    private boolean esLogo;                // aplica logo (precio especial institucional)
+    private boolean requiereEtapaAcabado;
+    private boolean esLogo;
 
     public ServicioAcabado(String codigo, String nombre, double precioPorPrenda, double costoPorPrenda,
             boolean requiereEtapaAcabado, boolean esLogo) {
@@ -44,7 +42,6 @@ public class ServicioAcabado implements Validable {
         return null;
     }
 
-    /** Actualiza los datos manteniendo el mismo objeto (los paquetes lo referencian). */
     public void actualizarDatos(ServicioAcabado otro) {
         this.nombre = otro.nombre;
         this.precioPorPrenda = otro.precioPorPrenda;

@@ -14,13 +14,10 @@ import textil.modelo.Pedido;
 import textil.util.Fechas;
 
 /**
- * RF06/RF07 - Pedidos y cobros (Ejecutivo de Ventas): adelanto, cancelación,
- * despacho y facturación.
- *
+ * RF06/RF07 - Pedidos y cobros (Ejecutivo de Ventas): adelanto, cancelación, despacho y facturación.
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class PedidosFrame extends VentanaBase {
-
     private final JComboBox<Object> cboFiltro = new JComboBox<>();
     private final DefaultTableModel modelo = modeloTabla(new String[]{"N°", "Cliente", "Tipo", "Registro", "Entrega",
         "Prendas", "Total (S/)", "Adelanto (S/)", "Estado adelanto", "Saldo (S/)", "Estado"});

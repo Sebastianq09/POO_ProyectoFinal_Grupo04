@@ -2,11 +2,9 @@ package textil.modelo;
 
 /**
  * Cliente mayorista: descuento por volumen a partir de 200 prendas por pedido.
- *
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public class ClienteMayorista extends Cliente {
-
     public static final String TIPO = "Mayorista";
     public static final int PRENDAS_MINIMAS = 200;
     public static final double PORCENTAJE = 0.10;

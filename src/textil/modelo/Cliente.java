@@ -4,13 +4,10 @@ import textil.interfaces.Descontable;
 import textil.util.Validador;
 
 /**
- * Cliente de la empresa. Es abstracta: cada tipo de cliente calcula su
- * descuento de forma distinta (polimorfismo, RF03).
- *
+ * Cliente de la empresa.
  * @author César Sebastian Porras Urbina (Grupo 04)
  */
 public abstract class Cliente extends Persona implements Descontable {
-
     protected String telefono;
     protected String correo;
     protected String direccion;
@@ -22,7 +19,6 @@ public abstract class Cliente extends Persona implements Descontable {
         this.direccion = direccion == null ? "" : direccion.trim();
     }
 
-    /** Minorista, Mayorista o Institucional. */
     public abstract String getTipo();
 
     public boolean tieneRuc() {

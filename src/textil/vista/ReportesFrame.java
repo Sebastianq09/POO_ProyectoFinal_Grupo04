@@ -19,11 +19,9 @@ import textil.util.Fechas;
 
 /**
  * RF08 - Reportes gerenciales visualizados en tablas con totales.
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class ReportesFrame extends VentanaBase {
-
     private final JTextField txtDesde = new JTextField(10);
     private final JTextField txtHasta = new JTextField(10);
 
@@ -91,9 +89,7 @@ public class ReportesFrame extends VentanaBase {
         repIngresos.mostrar(g.reporteIngresosMargen(desde, hasta));
     }
 
-    /** Panel reutilizable: título, tabla y resumen de totales. */
     private static class PanelReporte extends JPanel {
-
         private final JTable tabla = new JTable();
         private final JLabel lblResumen = new JLabel(" ");
 

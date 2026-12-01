@@ -5,11 +5,9 @@ import textil.util.Validador;
 
 /**
  * Tela del almacén (RF04).
- *
  * @author Williams Isaac Oroya Torres (Grupo 04)
  */
 public class Tela implements Validable {
-
     private String codigo;
     private String tipo;
     private String color;
@@ -49,7 +47,6 @@ public class Tela implements Validable {
         return null;
     }
 
-    /** Actualiza los datos manteniendo el mismo objeto (los modelos lo referencian). */
     public void actualizarDatos(Tela otra) {
         this.tipo = otra.tipo;
         this.color = otra.color;
